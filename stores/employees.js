@@ -31,7 +31,6 @@ export const useEmployeeStore = defineStore("employees", {
           params["filters[fullname][$containsi]"] = query?.query;
         if (query?.query && !isNaN(query?.query))
           params["filters[phone][$containsi]"] = query?.query;
-        console.log("Params:", params);
         /*
         if (pagination) params += `per_page=${pagination.perPage}&page=${pagination.page}`
         else params += `per_page=100&page=1`
