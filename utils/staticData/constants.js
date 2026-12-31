@@ -1,6 +1,5 @@
-export const WORDPRESS_BASE_URL =
-  "http://admin-intranetbeta.comune.rivoli.to.it/wp-json/wp/v2";
 export const BASE_URL = "http://admin-intranetbeta.comune.rivoli.to.it";
+export const WORDPRESS_BASE_URL = BASE_URL;
 export const CUSTOM_POST_TYPES = [
   "service",
   "office",
