@@ -40,71 +40,69 @@
 </template>
 
 <script setup>
-  import LoaderComponent from "~/components/common/LoaderComponent.vue";
-  import HeaderComponent from "~/components/common/HeaderComponent.vue";
-  import TagComponent from "~/components/common/TagComponent.vue";
-  import AttachmentComponent from "~/components/common/AttachmentComponent.vue";
-  import markdownit from "markdown-it";
+import LoaderComponent from "~/components/common/LoaderComponent.vue";
+import HeaderComponent from "~/components/common/HeaderComponent.vue";
+import TagComponent from "~/components/common/TagComponent.vue";
+import AttachmentComponent from "~/components/common/AttachmentComponent.vue";
+import markdownit from "markdown-it";
 
-  import { getPostById } from "~/api/posts";
+import { getPostById } from "~/api/posts";
 
-  const route = useRoute();
+const route = useRoute();
 
-  const md = markdownit();
-  const content = ref("");
+const md = markdownit();
+const content = ref("");
 
-  // const categories = ref([]);
-  const post = ref(null);
-  const loading = ref(false);
+// const categories = ref([]);
+const post = ref(null);
+const loading = ref(false);
 
-  const breadcrumb = ref([
-    {
-      title: "Home",
-      slug: "/",
-    },
-  ]);
+const breadcrumb = ref([
+  {
+    title: "Home",
+    slug: "/",
+  },
+]);
 
-  onMounted(async () => {
-    try {
-      loading.value = true;
-      const id = route.query.id || null;
-      if (!id) return;
-      route.path
-        .split("/")
-        .slice(1)
-        .map((item) => item.split("-").join(" "))
-        .forEach((item) => {
-          breadcrumb.value.push({
-            title:
-              item.toString().charAt(0).toUpperCase() +
-              item.toString().slice(1),
-            slug: `/${item}`,
-          });
+onMounted(async () => {
+  try {
+    loading.value = true;
+    const id = route.query.id || null;
+    if (!id) return;
+    route.path
+      .split("/")
+      .slice(1)
+      .map((item) => item.split("-").join(" "))
+      .forEach((item) => {
+        breadcrumb.value.push({
+          title: item.toString().charAt(0).toUpperCase() + item.toString().slice(1),
+          slug: `/${item}`,
         });
+      });
 
-      const resPost = await getPostById(id);
-      post.value = resPost;
-      if (post.value.attachments?.length) {
-        post.value.attachments = post.value?.attachments.sort((a, b) =>
-          a.name > b.name ? 1 : -1
-        );
-      }
-      content.value = md.render(post.value.content || "");
-    } catch (err) {
-      console.error(err);
-    } finally {
-      loading.value = false;
+    const resPost = await getPostById(id);
+    post.value = resPost;
+    if (post.value.attachments?.length) {
+      post.value.attachments = post.value?.attachments.sort((a, b) =>
+        a.name > b.name ? 1 : -1
+      );
     }
-  });
+    content.value = md.render(post.value.content || "");
+  } catch (err) {
+    console.error(err);
+  } finally {
+    loading.value = false;
+  }
+});
 </script>
 
 <style>
-  ul {
-    list-style-type: disc !important;
-    padding-left: 1.5rem;
-  }
+ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem;
+}
 
-  a {
-    color: #b10015 !important;
-  }
+a {
+  color: #b10015 !important;
+}
 </style>

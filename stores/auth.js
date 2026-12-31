@@ -11,17 +11,17 @@ export const useAuthStore = defineStore("auth", {
       this.isLoading = true;
       this.error = null;
 
-      try {
-        const response = await $fetch("/api/auth/me");
+      // try {
+      //   const response = await $fetch("/api/auth/me");
 
-        this.user = response.user;
-        this.isAuthenticated = response.authenticated;
-      } catch {
-        this.user = null;
-        this.isAuthenticated = false;
-      } finally {
-        this.isLoading = false;
-      }
+      //   this.user = response.user;
+      //   this.isAuthenticated = response.authenticated;
+      // } catch {
+      //   this.user = null;
+      //   this.isAuthenticated = false;
+      // } finally {
+      //   this.isLoading = false;
+      // }
     },
 
     async login(username, password) {

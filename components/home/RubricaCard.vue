@@ -27,7 +27,10 @@
           clearable
         />
       </div>
-      <div class="flex gap-2" :class="compact ? 'flex-col' : 'flex-row'">
+      <div
+        class="flex flex-col gap-2 2xl:flex-row"
+        :class="compact ? 'flex-col' : 'flex-row'"
+      >
         <n-select
           v-model:value="rubricaSearch.office"
           :options="optionsOffice"
@@ -49,11 +52,6 @@
 </template>
 
 <script setup>
-/**
- * TODO:
- * 1. search by department and/or office and/or service not working
- * 2. filter select by previous selection
- *  */
 import CardTitle from "~/components/common/CardTitle.vue";
 import Button from "~/components/common/Button.vue";
 import { useDepartmentStore } from "~/stores/departments";

@@ -66,7 +66,6 @@ export const getExternalLinksByType = async (type, onlyHighlight = false) => {
       "Strumenti personali e produttività",
       sort,
     );
-    console.log("External Links:", externalLinks, type); // Debugging line to check the fetched data
     return externalLinks.filter((externalLink) =>
       externalLink.slugType.includes(type),
     );

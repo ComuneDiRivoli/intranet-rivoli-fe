@@ -1,10 +1,10 @@
 import { WORDPRESS_BASE_URL } from "../utils/staticData/constants";
 import { getData, formatDate } from "#imports";
 
-export const getPosts = async (queryObj, pagination) => {
+export const getPosts = async (queryObj, pagination, populateFields = "*") => {
   try {
     const query = {
-      populate: ["*"],
+      populate: [populateFields],
       sort: ["createdAt:desc"],
     };
 
@@ -152,7 +152,7 @@ export const getPostById = async (id) => {
           Authorization: `Bearer ${token}`,
         },
         params: {
-          populate: ["category.parent", "attachments", "tags"],
+          populate: ["attachments", "tags"],
         },
       },
     );
